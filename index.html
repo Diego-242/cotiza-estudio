@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prepara cotizaciones con partidas, descuentos y una hoja lista para guardar en PDF.">
+<title>Cotiza Estudio · Cotizaciones de servicios</title><link rel="stylesheet" href="estilos.css"><script type="module" src="app.mjs"></script>
+</head><body>
+<header class="bar shell"><a href="./" class="brand">Cotiza Estudio</a><a href="https://diego-santacruz-portafolio.ruralgull3.chatgpt.site/#proyectos">Portafolio</a></header>
+<main class="shell">
+  <div class="intro"><h1>Crea una cotización</h1><p>Define el alcance de tu trabajo, desglosa los costos y guarda una copia para tu cliente.</p></div>
+  <div class="layout">
+    <form id="editor" class="editor">
+      <h2>Datos de la propuesta</h2>
+      <div class="campos">
+        <label>Emisor<input name="emisor" maxlength="70" required></label>
+        <label>Cliente<input name="cliente" maxlength="70" required></label>
+        <label>Referencia<input name="referencia" maxlength="28" required></label>
+        <label>Fecha<input type="date" name="fecha" required></label>
+        <label>Moneda<select name="moneda"><option value="USD">USD</option><option value="EUR">EUR</option></select></label>
+        <label>Vigencia, días<input name="vigencia" type="number" min="1" max="365" step="1" required></label>
+      </div>
+      <div class="heading"><h2>Partidas</h2><button id="agregar" type="button">Añadir partida</button></div>
+      <div id="partidas"></div>
+      <div class="campos">
+        <label>Descuento (%)<input name="descuento" type="number" min="0" max="100" step="0.01" required></label>
+        <label>Impuesto (%)<input name="impuesto" type="number" min="0" max="100" step="0.01" required></label>
+      </div>
+      <label>Alcance o condiciones<textarea name="notas" rows="3" maxlength="500"></textarea></label>
+      <div class="actions">
+        <button type="submit" class="principal">Imprimir o guardar PDF</button>
+        <button id="ejemplo" type="button">Restaurar ejemplo</button>
+      </div>
+      <p id="guardado" role="status"></p>
+    </form>
+    <article id="papel" class="papel" aria-label="Vista previa de la cotización">
+      <header><div><p id="p-emisor" class="emisor"></p><h2>Cotización</h2></div><p id="p-ref" class="ref"></p></header>
+      <dl class="documento-datos"><div><dt>Preparada para</dt><dd id="p-cliente"></dd></div><div><dt>Fecha</dt><dd id="p-fecha"></dd></div><div><dt>Vigencia</dt><dd id="p-vigencia"></dd></div></dl>
+      <table><thead><tr><th scope="col">Servicio</th><th scope="col">Cant.</th><th scope="col">Importe</th></tr></thead><tbody id="p-partidas"></tbody></table>
+      <dl class="totales">
+        <div><dt>Subtotal</dt><dd id="p-subtotal"></dd></div><div><dt>Descuento</dt><dd id="p-descuento"></dd></div><div><dt>Impuesto</dt><dd id="p-impuesto"></dd></div><div class="total"><dt>Total</dt><dd id="p-total"></dd></div>
+      </dl>
+      <p class="notas" id="p-notas"></p>
+    </article>
+  </div>
+</main>
+<template id="partida-template"><fieldset class="partida"><legend></legend><div>
+  <label>Servicio<input data-field="descripcion" maxlength="80" required></label>
+  <label>Cantidad<input data-field="cantidad" type="number" min="1" max="999" step="1" required></label>
+  <label>Precio unitario<input data-field="precio" type="number" min="0" max="99999.99" step="0.01" required></label>
+  <button class="quitar" type="button">Quitar</button>
+</div></fieldset></template>
+</body></html>
